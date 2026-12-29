@@ -89,7 +89,9 @@ def splice(path, content):
 
 def bump_footer(path, version):
     page = path.read_text(encoding="utf-8")
-    page = re.sub(r"(>v)\d+\.\d+(?:\.\d+)?( · macOS)", rf"\g<1>{version}\g<2>", page)
+    page, n = re.subn(r"(>Mac v)\d+(?:\.\d+)+", rf"\g<1>{version}", page)
+    if not n:
+        sys.exit(f"version Mac absente du pied de page de {path.name}")
     path.write_text(page, encoding="utf-8")
 
 
