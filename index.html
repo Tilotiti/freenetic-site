@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6789539547">
 <title>Freenetic — Votre Freebox rame&nbsp;? Voilà qui.</title>
-<meta name="description" content="Freenetic interroge votre Freebox et répond par une phrase&nbsp;: «&nbsp;Download saturé (94 %) — Téléviseur&nbsp;». Cinq secondes, un nom, et la discussion est close. Mac, iPhone, iPad et Android. Un achat unique à partir de 5,99 €, rien ne sort de chez vous.">
+<meta name="description" content="Freenetic interroge votre Freebox et répond par une phrase&nbsp;: «&nbsp;Réception saturée depuis 9 h 45.&nbsp;». Cinq secondes, un nom, et la discussion est close. Mac, iPhone, iPad et Android. Un achat unique à partir de 5,99 €, rien ne sort de chez vous.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
@@ -21,8 +21,7 @@
   "description": "Freenetic interroge votre Freebox et répond par une phrase qui nomme l'appareil ou l'application qui sature la ligne. Mac, iPhone, iPad et Android.",
   "inLanguage": "fr",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "macOS 14.6, iOS 16.4, iPadOS 16.4, Android 7",
-  "softwareVersion": "1.7.0",
+  "operatingSystem": "macOS 26, iOS 26, iPadOS 26, Android 7",
   "author": {"@type": "Person", "name": "Thibault Henry", "email": "freenetic@henry.pro"},
   "offers": {
     "@type": "AggregateOffer",
@@ -45,7 +44,7 @@
 </script>
 <meta property="og:title" content="Freenetic — Votre Freebox rame&nbsp;? Voilà qui.">
 <meta property="og:description" content="Votre Freebox sait qui mange la ligne. Elle ne le dit pas. Freenetic le dit, en français, en cinq secondes.">
-<meta property="og:image" content="https://freenetic.henry.pro/img/scenario-reseau.png">
+<meta property="og:image" content="https://freenetic.henry.pro/img/mac-reseau.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +52,8 @@
 <style>
 /* ==========================================================================
    Freenetic — page d'accueil
-   Le noir de la page est celui de l'application (les captures Android sont
-   sur #101418) : les captures ne sont pas posées sur la page, elles en font
+   Le noir de la page est celui de l'application (les captures des appareils
+   sont sombres) : les captures ne sont pas posées sur la page, elles en font
    partie. Pas de cadre, pas de halo — une seule lumière, par le haut, et une
    trame de lignes fines : la page est elle-même un appareil de mesure.
    ========================================================================== */
@@ -262,8 +261,8 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
   .scene .shots{grid-template-columns:1fr;gap:26px;justify-items:center}
   .scene .shots .ph{width:min(250px,68%)}
   /* En dessous, une fenêtre de 1600 px réduite à 340 ne se lit plus.
-     On garde la bande qui parle : le verdict, les jauges, la latence. */
-  .scene .shots .mac.fade{aspect-ratio:1600/252;object-fit:cover;object-position:center top;
+     On garde la bande qui parle : le chiffre, la phrase, les débits. */
+  .scene .shots .mac.fade{aspect-ratio:1600/390;object-fit:cover;object-position:center top;
     border-radius:11px;-webkit-mask-image:none;mask-image:none;justify-self:stretch}
 }
 .scene .shots .ph{min-width:0}
@@ -279,9 +278,7 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 /* ---------- historique ---------- */
 .hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(26px,4vw,52px);align-items:center}
 @media(max-width:840px){.hist{grid-template-columns:1fr;gap:30px}}
-/* Recadrage sur les deux cartes d'historique de la capture (y 500→820 sur 950). */
-.hist .crop{aspect-ratio:640/320;box-shadow:0 20px 46px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
-.hist .crop img{object-position:center 79%}
+.hist .crop{aspect-ratio:640/475;box-shadow:0 20px 46px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
 
 /* ---------- appairage ---------- */
 .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px;margin-top:38px}
@@ -458,7 +455,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
     <div class="hero-grid">
       <div>
         <h1>La Freebox rame. Et là, tout le monde accuse tout le monde.</h1>
-        <p class="lead">Freenetic interroge votre Freebox et vous répond par une phrase, pas par un graphique&nbsp;: <strong>«&nbsp;Download saturé (94&nbsp;%) — Téléviseur&nbsp;»</strong>. Cinq secondes, un nom, et la discussion est close.</p>
+        <p class="lead">Freenetic interroge votre Freebox et vous répond par une phrase, pas par un graphique&nbsp;: <strong>«&nbsp;Réception saturée depuis 9&nbsp;h&nbsp;45. Apple TV Salon prend 89&nbsp;% de la ligne.&nbsp;»</strong> Cinq secondes, un nom, et la discussion est close.</p>
         <div class="cta">
           <a class="badge" href="https://apps.apple.com/fr/app/freenetic/id6789539547?mt=12">
             <img src="img/mac-app-store-fr.svg" alt="Télécharger Freenetic dans le Mac App Store" width="211" height="54">
@@ -479,26 +476,26 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
             <span class="vd-dot"></span>
             <div>
               <p class="vd-txt">
-                <span class="vd-hot">Download saturé (<span class="mono" id="vd-p1">94</span>&nbsp;%) — Téléviseur</span>
-                <span class="vd-calm">Rien d'anormal — ligne utilisée à <span class="mono" id="vd-p2">1</span>&nbsp;%</span>
+                <span class="vd-hot"><span class="mono" id="vd-p1">94</span>&nbsp;% · Réception saturée depuis 9&nbsp;h&nbsp;45.</span>
+                <span class="vd-calm"><span class="mono" id="vd-p2">2</span>&nbsp;% · La ligne est calme.</span>
               </p>
-              <p class="vd-note">Latence Internet&nbsp;: <span class="mono">74&nbsp;ms</span>.</p>
+              <p class="vd-note"><span class="vd-hot">Apple TV Salon prend 89&nbsp;% de la ligne.</span><span class="vd-calm">Aucun appareil ne prend la ligne.</span></p>
             </div>
           </div>
           <div class="vd-rail"><span class="vd-fill" id="vd-fill"></span></div>
           <div class="vd-read">
-            <span>↓ Réception <b class="mono"><span id="vd-num">118</span>&nbsp;Mo/s</b></span>
-            <span>↑ Envoi <b class="mono">2,1&nbsp;Mo/s</b></span>
+            <span>↓ Réception <b class="mono"><span id="vd-num">940</span>&nbsp;Mbit/s</b></span>
+            <span>↑ Envoi <b class="mono">4,8&nbsp;Mbit/s</b></span>
           </div>
         </div>
-        <figcaption>Voilà tout ce que vous avez à lire. Ce bandeau est réévalué chaque seconde, en tête d'écran, sur le Mac comme sur le téléphone.</figcaption>
+        <figcaption>Voilà tout ce que vous avez à lire. Ces deux phrases ouvrent l'écran, sur le Mac comme sur l'iPhone, et se mettent à jour en direct.</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="hero-shot">
-    <img class="mac fade" src="img/scenario-reseau.png" width="1600" height="1000"
-         alt="Freenetic sur Mac&nbsp;: bandeau rouge «&nbsp;Download saturé (94 %) — Apple TV Salon&nbsp;», courbe de réception montant à 940 Mbit/s, puis la liste des appareils du foyer avec l'Apple TV en tête à 890 Mbit/s, soit 89 % de la ligne.">
+    <img class="mac fade" src="img/mac-reseau.png" width="1600" height="1000"
+         alt="Freenetic sur Mac&nbsp;: ciel rouge, 94&nbsp;%, «&nbsp;Réception saturée depuis 9&nbsp;h&nbsp;45. Apple TV Salon prend 89&nbsp;% de la ligne.&nbsp;» À droite, la ligne heure par heure et la liste des appareils.">
   </div>
 </section>
 
@@ -514,15 +511,15 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
 
     <div class="vlist">
       <div class="vitem g">
-        <q>Rien d'anormal — ligne utilisée à 1&nbsp;%</q>
+        <q>La ligne est calme.</q>
         <p>Ce n'est ni la box, ni le foyer. Vous pouvez arrêter de redémarrer des choses au hasard&nbsp;: le problème est ailleurs, et vous venez d'économiser une heure.</p>
       </div>
       <div class="vitem o">
-        <q>Upload chargé (81&nbsp;%) — NAS</q>
+        <q>Envoi chargé depuis 9&nbsp;h&nbsp;45. Photos prend 77&nbsp;% de la ligne.</q>
         <p>Quelqu'un envoie, et l'app dit qui. Sur le Mac, elle va d'un cran plus loin et nomme aussi l'application responsable.</p>
       </div>
-      <div class="vitem r">
-        <q>Latence élevée (235&nbsp;ms) malgré une ligne peu chargée</q>
+      <div class="vitem o">
+        <q>Latence élevée depuis 9&nbsp;h&nbsp;45. Le Wi-Fi capte mal ici, rapprochez-vous de la box.</q>
         <p>Le débit n'y est pour rien. C'est le piège classique&nbsp;: on cherche un téléchargement pendant que le vrai coupable est le Wi-Fi, ou la file d'attente de la box.</p>
       </div>
     </div>
@@ -543,14 +540,14 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       <div class="hd">
         <span class="when">21 h 04</span>
         <h3>Chez vous, tout va bien. Allez chercher ailleurs.</h3>
-        <p>Verdict vert des deux côtés. La latence est bonne, personne ne sature rien. Si le site rame quand même, il rame chez lui&nbsp;: ce n'est pas votre ligne, et il n'y a rien à réparer ici.</p>
+        <p>Ciel bleu des deux côtés. La latence est bonne, personne ne sature rien. Si le site rame quand même, il rame chez lui&nbsp;: ce n'est pas votre ligne, et il n'y a rien à réparer ici.</p>
       </div>
       <div class="shots">
-        <img class="mac fade" src="img/scenario-calme.png" width="1600" height="1000" loading="lazy"
-             alt="Freenetic sur Mac&nbsp;: bandeau vert «&nbsp;Rien d'anormal — ligne utilisée à 2 %&nbsp;», latence box 3 ms et Internet 12 ms, tous les appareils du foyer sous le mégabit.">
+        <img class="mac fade" src="img/mac-calme.png" width="1600" height="1000" loading="lazy"
+             alt="Freenetic sur Mac&nbsp;: ciel bleu, 2&nbsp;%, «&nbsp;La ligne est calme.&nbsp;», latence box 3&nbsp;ms et Internet 12&nbsp;ms, aucun incident sur les dernières heures.">
         <div class="ph">
-          <img class="phone" src="img/mobile-calme.png" width="640" height="950" loading="lazy"
-               alt="Freenetic sur Android&nbsp;: bandeau vert «&nbsp;Rien d'anormal — ligne utilisée à 1 %&nbsp;», latence box 4 ms et Internet 18 ms, et les graphiques de la dernière heure et des 24 dernières heures.">
+          <img class="phone" src="img/iphone-calme.png" width="640" height="1309" loading="lazy"
+               alt="Freenetic sur iPhone&nbsp;: ciel bleu, 1&nbsp;%, «&nbsp;La ligne est calme.&nbsp;», latence box 4&nbsp;ms et Internet 18&nbsp;ms, et la ligne heure par heure.">
         </div>
       </div>
       <figcaption>Deux mesures prises séparément, à quelques secondes d'écart&nbsp;: d'où le 2&nbsp;% d'un côté et le 1&nbsp;% de l'autre.</figcaption>
@@ -560,14 +557,14 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       <div class="hd">
         <span class="when">21 h 12</span>
         <h3>Le film en 4K du salon mange 89&nbsp;% de la ligne.</h3>
-        <p>Le verdict passe au rouge et donne un nom. La courbe montre la montée en charge, et la ligne du téléviseur affiche à elle seule 890&nbsp;Mbit/s. Plus besoin de faire le tour des chambres pour demander qui télécharge&nbsp;: vous savez qui, quoi, et depuis quand.</p>
+        <p>Le ciel passe au rouge et la phrase donne un nom. La courbe montre la montée en charge, et la ligne du téléviseur affiche à elle seule 890&nbsp;Mbit/s. Plus besoin de faire le tour des chambres pour demander qui télécharge&nbsp;: vous savez qui, quoi, et depuis quand.</p>
       </div>
       <div class="shots">
-        <img class="mac fade" src="img/scenario-reseau.png" width="1600" height="1000" loading="lazy"
-             alt="Freenetic sur Mac&nbsp;: «&nbsp;Download saturé (94 %) — Apple TV Salon&nbsp;». L'Apple TV consomme 890 Mbit/s en réception, tous les autres appareils du foyer restent sous le mégabit.">
+        <img class="mac fade" src="img/mac-reseau.png" width="1600" height="1000" loading="lazy"
+             alt="Freenetic sur Mac&nbsp;: ciel rouge, 94&nbsp;%, «&nbsp;Réception saturée depuis 9&nbsp;h&nbsp;45. Apple TV Salon prend 89&nbsp;% de la ligne.&nbsp;» À droite, la ligne heure par heure et la liste des appareils.">
         <div class="ph">
-          <img class="phone" src="img/mobile-sature.png" width="640" height="950" loading="lazy"
-               alt="Freenetic sur Android&nbsp;: «&nbsp;Download saturé (94 %) — Téléviseur&nbsp;», jauge de réception à 118 Mo/s soit 94 % de la ligne, latence Internet montée à 74 ms.">
+          <img class="phone" src="img/iphone-sature.png" width="640" height="1309" loading="lazy"
+               alt="Freenetic sur iPhone&nbsp;: ciel rouge, 94&nbsp;%, «&nbsp;Réception saturée depuis 9&nbsp;h&nbsp;27. Téléviseur prend 76&nbsp;% de la ligne.&nbsp;»">
         </div>
       </div>
     </article>
@@ -576,14 +573,14 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       <div class="hd">
         <span class="when">21 h 40</span>
         <h3>La visio bégaie&nbsp;: c'est vous qui envoyez.</h3>
-        <p>Verdict orange, et le sens compte. Le téléphone nomme l'appareil — ici le NAS, qui pousse sa sauvegarde. Le Mac va plus loin&nbsp;: sa propre ligne se déplie et désigne l'application, Photos, en train d'expédier la photothèque à 232&nbsp;Mbit/s. Personne d'autre ne croise le réseau de la box <em>et</em> les applications du Mac.</p>
+        <p>Ciel orangé, et le sens compte. Le téléphone nomme l'appareil — ici le NAS, qui pousse sa sauvegarde. Le Mac va plus loin&nbsp;: sa carte «&nbsp;Cet appareil&nbsp;» désigne l'application, Photos, en train d'expédier la photothèque à 232&nbsp;Mbit/s. Personne d'autre ne croise le réseau de la box <em>et</em> les applications du Mac.</p>
       </div>
       <div class="shots">
-        <img class="mac fade" src="img/scenario-local.png" width="1600" height="1000" loading="lazy"
-             alt="Freenetic sur Mac&nbsp;: «&nbsp;Upload chargé (82 %) — Ce Mac&nbsp;». La ligne du Mac est dépliée et montre l'application Photos en train d'envoyer 232 Mbit/s.">
+        <img class="mac fade" src="img/mac-local.png" width="1600" height="1000" loading="lazy"
+             alt="Freenetic sur Mac&nbsp;: ciel orangé, 82&nbsp;%, «&nbsp;Envoi chargé depuis 9&nbsp;h&nbsp;45. Photos prend 77&nbsp;% de la ligne.&nbsp;» La carte «&nbsp;Cet appareil&nbsp;» montre Photos à 232&nbsp;Mbit/s.">
         <div class="ph">
-          <img class="phone" src="img/mobile-upload.png" width="640" height="950" loading="lazy"
-               alt="Freenetic sur Android&nbsp;: «&nbsp;Upload chargé (81 %) — NAS&nbsp;», jauge d'envoi à 71 Mo/s soit 81 % de la ligne, le NAS en tête de la liste des appareils.">
+          <img class="phone" src="img/iphone-upload.png" width="640" height="1309" loading="lazy"
+               alt="Freenetic sur iPhone&nbsp;: ciel orangé, 81&nbsp;%, «&nbsp;Envoi chargé depuis 9&nbsp;h&nbsp;27. NAS prend 78&nbsp;% de la ligne.&nbsp;»">
         </div>
       </div>
     </article>
@@ -592,17 +589,17 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       <div class="hd">
         <span class="when">22 h 15</span>
         <h3>La ligne est vide, et pourtant tout saccade.</h3>
-        <p>Les débits sont à zéro. Freenetic le dit noir sur blanc plutôt que de vous laisser chercher un téléchargement qui n'existe pas. Et c'est là que le téléphone fait ce que le Mac ne peut pas&nbsp;: il mesure ce qu'il reçoit à l'endroit exact où vous êtes assis. Répéteur Salon, <span class="mono">−72&nbsp;dB</span>, signal faible.</p>
+        <p>La ligne est presque vide. Freenetic le dit plutôt que de vous laisser chercher un téléchargement qui n'existe pas. Puis le téléphone vous suit jusqu'à votre fauteuil et mesure ce qu'il capte là&nbsp;: <span class="mono">−72&nbsp;dB</span>, rapprochez-vous de la box.</p>
       </div>
       <div class="shots">
-        <img class="mac fade" src="img/scenario-latence.png" width="1600" height="1000" loading="lazy"
-             alt="Freenetic sur Mac&nbsp;: «&nbsp;Latence élevée (187 ms) malgré une ligne peu chargée&nbsp;», débits quasi nuls et icône de signal Wi-Fi faible sur la PS5.">
+        <img class="mac fade" src="img/mac-latence.png" width="1600" height="1000" loading="lazy"
+             alt="Freenetic sur Mac&nbsp;: ciel orangé, 3&nbsp;%, «&nbsp;Latence élevée depuis 9&nbsp;h&nbsp;45. Le Wi-Fi capte mal ici (−76&nbsp;dB), rapprochez-vous de la box.&nbsp;»">
         <div class="ph">
-          <img class="phone" src="img/mobile-latence.png" width="640" height="950" loading="lazy"
-               alt="Freenetic sur Android&nbsp;: «&nbsp;Latence élevée (235 ms) malgré une ligne peu chargée&nbsp;», et la carte «&nbsp;cet appareil&nbsp;» signalant Répéteur Salon, −72 dB, signal faible.">
+          <img class="phone" src="img/iphone-latence.png" width="640" height="1309" loading="lazy"
+               alt="Freenetic sur iPhone&nbsp;: ciel orangé, «&nbsp;Latence élevée depuis 9&nbsp;h&nbsp;27. Le Wi-Fi capte mal ici (−72&nbsp;dB), rapprochez-vous de la box.&nbsp;»">
         </div>
       </div>
-      <figcaption>Captures réelles des deux applications. Les captures Mac rejouent des situations vécues avec des appareils renommés&nbsp;; les captures Android sortent du mode démo, dont les appareils sont fictifs par construction.</figcaption>
+      <figcaption>Captures réelles des deux applications. Les captures Mac rejouent des situations vécues avec des appareils renommés&nbsp;; les captures iPhone sortent du mode démo, dont les appareils sont fictifs par construction.</figcaption>
     </article>
   </div>
 </section>
@@ -615,7 +612,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
     <div class="spot">
       <div>
         <h2>Le problème, c'est peut-être juste l'endroit où vous êtes assis.</h2>
-        <p class="sub">Une ligne saturée et un Wi-Fi faible au fond du jardin, ça se ressemble beaucoup et ça ne se répare pas pareil. Le téléphone est le seul à pouvoir mesurer ce qu'il reçoit <em>là où il est</em>. C'est toute la raison d'être de la version mobile.</p>
+        <p class="sub">Une ligne saturée et un Wi-Fi faible au fond du jardin, ça se ressemble beaucoup et ça ne se répare pas pareil. Le téléphone vous suit et mesure ce qu'il reçoit <em>là où il est</em>. C'est toute la raison d'être de la version mobile.</p>
         <ul class="facts">
           <li>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5.5 12.5a11 11 0 0 1 13 0"/><path d="M9 16.5a6 6 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
@@ -632,8 +629,8 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
         </ul>
       </div>
       <div class="ph">
-        <img class="phone" src="img/mobile-latence.png" width="640" height="950" loading="lazy"
-             alt="La carte «&nbsp;cet appareil&nbsp;» de Freenetic sur Android&nbsp;: «&nbsp;Votre téléphone&nbsp;», avertissement «&nbsp;Répéteur Salon · −72 dB — signal faible&nbsp;», réception 210 Ko/s et envoi 28 Ko/s.">
+        <img class="phone" src="img/iphone-latence.png" width="640" height="1309" loading="lazy"
+             alt="Freenetic sur iPhone&nbsp;: ciel orangé, «&nbsp;Latence élevée depuis 9&nbsp;h&nbsp;27. Le Wi-Fi capte mal ici (−72&nbsp;dB), rapprochez-vous de la box.&nbsp;»">
       </div>
     </div>
   </div>
@@ -647,14 +644,14 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
     <div class="hist">
       <div>
         <h2>Et hier soir, c'était quoi&nbsp;?</h2>
-        <p class="sub">On ouvre ce genre d'app <em>après</em> la panne, jamais pendant&nbsp;: pendant, on est occupé à râler. Freenetic garde la dernière heure minute par minute, et les 24&nbsp;dernières heures colorées selon l'état de la ligne. Le téléchargement de 3&nbsp;h du matin ne s'échappe plus, et «&nbsp;tout va bien&nbsp;» ne veut plus dire «&nbsp;il ne s'est rien passé&nbsp;».</p>
+        <p class="sub">On ouvre ce genre d'app <em>après</em> la panne, jamais pendant&nbsp;: pendant, on est occupé à râler. Freenetic montre la ligne heure par heure, avec l'état et le pic de chacune, et découpe les 24&nbsp;dernières heures en quarts d'heure. Le téléchargement de 3&nbsp;h du matin ne s'échappe plus, et «&nbsp;tout va bien&nbsp;» ne veut plus dire «&nbsp;il ne s'est rien passé&nbsp;».</p>
       </div>
       <figure>
         <div class="crop">
-          <img src="img/mobile-calme.png" width="640" height="950" loading="lazy"
-               alt="Les deux graphiques d'historique de Freenetic sur Android&nbsp;: «&nbsp;dernière heure&nbsp;» avec les pics de réception et d'envoi, et «&nbsp;24 dernières heures&nbsp;» sous forme de barres colorées de −24 h à maintenant.">
+          <img src="img/iphone-historique.png" width="640" height="475" loading="lazy"
+               alt="Freenetic sur iPhone&nbsp;: la carte «&nbsp;La ligne, heure par heure&nbsp;», avec l'état et le pic de chaque heure et la barre des 24 heures, puis le graphique de la dernière heure.">
         </div>
-        <figcaption>Les deux bandes d'historique, telles quelles dans l'application.</figcaption>
+        <figcaption>L'historique, tel quel sur iPhone.</figcaption>
       </figure>
     </div>
   </div>
@@ -667,7 +664,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="intro">
       <h2>Le téléphone demande au Mac, pas à la box.</h2>
-      <p class="sub">La Freebox n'aime pas être interrogée par trois appareils à la fois&nbsp;: elle finit par décrocher. Alors on appaire, une fois pour toutes. Six chiffres à comparer d'un écran à l'autre, et c'est fini — pas de compte, pas de serveur au milieu, tout se joue sur votre réseau local.</p>
+      <p class="sub">La Freebox n'aime pas être interrogée par trois appareils à la fois&nbsp;: elle finit par décrocher. Alors on appaire, une fois pour toutes. L'iPhone et l'iPad se relient seuls au Mac qui partage leur compte iCloud. Sinon, six chiffres entre les deux écrans, et c'est fini — pas de compte, pas de serveur au milieu, tout se joue sur votre réseau local.</p>
     </div>
 
     <div class="chain">
@@ -700,8 +697,8 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
         <tr><th scope="row">Dans la barre de menus, et le trafic en direct dans le Dock</th>
           <td data-l="Mac"><span class="yes">Oui</span></td><td data-l="Mobile"><span class="no">—</span></td></tr>
         <tr><th scope="row">Ce que cet appareil reçoit là où il est&nbsp;: sa latence, son signal Wi-Fi</th>
-          <td data-l="Mac"><span class="no">Non</span></td>
-          <td data-l="Mobile"><span class="yes">Oui</span><em>La raison d'être de la version mobile.</em></td></tr>
+          <td data-l="Mac"><span class="yes">Oui</span><em>Là où le Mac est posé.</em></td>
+          <td data-l="Mobile"><span class="yes">Oui</span><em>Pièce par pièce, puisqu'il vous suit.</em></td></tr>
         <tr><th scope="row">Un mode démo pour tout voir sans Freebox</th>
           <td data-l="Mac"><span class="yes">Oui</span></td><td data-l="Mobile"><span class="yes">Oui</span></td></tr>
       </tbody>
@@ -722,7 +719,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
     <div class="plats">
       <div class="plat" id="t-mac">
         <div class="who"><b>Mac</b><span class="state ok">DISPONIBLE</span></div>
-        <p>Sur le Mac App Store depuis juillet&nbsp;2026. macOS&nbsp;14.6 ou plus récent, 7&nbsp;jours d'essai complet.</p>
+        <p>Sur le Mac App Store depuis juillet&nbsp;2026. macOS&nbsp;26 ou plus récent, 7&nbsp;jours d'essai complet.</p>
         <div class="act">
           <a class="badge" href="https://apps.apple.com/fr/app/freenetic/id6789539547?mt=12">
             <img src="img/mac-app-store-fr.svg" alt="Télécharger Freenetic dans le Mac App Store" width="211" height="54" loading="lazy">
@@ -731,7 +728,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       </div>
       <div class="plat" id="t-iphone">
         <div class="who" id="t-ipad"><b>iPhone &amp; iPad</b><span class="state ok">DISPONIBLE</span></div>
-        <p>Sur l'App&nbsp;Store depuis août&nbsp;2026, l'iPad depuis le 24. iOS ou iPadOS&nbsp;16.4 ou plus récent. Une seule fiche pour les deux, et le pack acheté sur Mac y est déjà inclus — même compte Apple, rien à repayer.</p>
+        <p>Sur l'App&nbsp;Store depuis août&nbsp;2026, l'iPad depuis le 24. iOS ou iPadOS&nbsp;26 ou plus récent. Une seule fiche pour les deux, et le pack acheté sur Mac y est déjà inclus — même compte Apple, rien à repayer.</p>
         <div class="act">
           <a class="badge" href="https://apps.apple.com/fr/app/freenetic/id6789539547">
             <img src="img/app-store-fr.svg" alt="Télécharger Freenetic dans l'App Store" width="171" height="54" loading="lazy">
@@ -740,7 +737,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       </div>
       <div class="plat" id="t-android">
         <div class="who"><b>Android</b><span class="state ok">DISPONIBLE</span></div>
-        <p>Sur le Play&nbsp;Store depuis août&nbsp;2026, après un test fermé de 448 volontaires — merci à eux. Android&nbsp;7 ou plus récent.</p>
+        <p>Sur le Play&nbsp;Store depuis août&nbsp;2026, après un test fermé de 448 volontaires — merci à eux. Android&nbsp;7 ou plus récent. La nouvelle interface 2.0, celle des captures de cette page, est pour l'instant sur Mac, iPhone et iPad.</p>
         <div class="act">
           <a class="badge" href="https://play.google.com/store/apps/details?id=pro.henry.freenetic">
             <img src="img/google-play-fr.png" alt="Télécharger Freenetic sur Google Play" width="140" height="54" loading="lazy">
@@ -893,11 +890,11 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       </details>
       <details>
         <summary>Comment on appaire le téléphone et le Mac&nbsp;?</summary>
-        <div class="ans"><p>Les deux applications affichent six chiffres. Vous vérifiez qu'ils correspondent d'un écran à l'autre, vous validez, c'est terminé. Tout se joue sur votre réseau local, sans compte et sans serveur intermédiaire. Ensuite, l'en-tête du téléphone indique «&nbsp;via&nbsp;» le nom de votre Mac, pour que vous sachiez d'où viennent les chiffres.</p></div>
+        <div class="ans"><p>Si l'iPhone ou l'iPad partage le compte iCloud du Mac, la liaison se fait seule. Sinon, six chiffres passent d'un écran à l'autre, vous validez, c'est terminé. Tout se joue sur votre réseau local, sans compte et sans serveur intermédiaire. Ensuite, l'en-tête du téléphone indique «&nbsp;via&nbsp;» le nom de votre Mac, pour que vous sachiez d'où viennent les chiffres.</p></div>
       </details>
       <details>
         <summary>Je peux voir l'app avant d'avoir une Freebox sous la main&nbsp;?</summary>
-        <div class="ans"><p>Oui, les deux versions ont un mode démo qui rejoue des situations simulées&nbsp;: verdicts, jauges, graphiques, liste d'appareils, tout est là sans rien brancher. Les captures Android de cette page en viennent.</p></div>
+        <div class="ans"><p>Oui, les deux versions ont un mode démo qui rejoue des situations simulées&nbsp;: verdicts, jauges, graphiques, liste d'appareils, tout est là sans rien brancher. Les captures iPhone de cette page en viennent.</p></div>
       </details>
       <details>
         <summary>Ma Freebox est derrière un autre routeur (double NAT)&nbsp;: ça marche&nbsp;?</summary>
@@ -920,7 +917,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       </details>
       <details>
         <summary>Les captures d'écran de cette page sont-elles réelles&nbsp;?</summary>
-        <div class="ans"><p>Oui, pixel pour pixel. Les captures Mac rejouent des situations réelles avec des appareils renommés («&nbsp;iPhone de Léa&nbsp;», «&nbsp;PS5&nbsp;»…) pour protéger la vie privée d'un vrai foyer. Les captures Android sortent du mode démo, dont les appareils sont fictifs par construction. L'interface, les verdicts et la façon dont les mesures s'affichent sont exactement ce que vous verrez chez vous.</p></div>
+        <div class="ans"><p>Oui, pixel pour pixel. Les captures Mac rejouent des situations réelles avec des appareils renommés («&nbsp;iPhone de Léa&nbsp;», «&nbsp;PS5&nbsp;»…) pour protéger la vie privée d'un vrai foyer. Les captures iPhone sortent du mode démo, dont les appareils sont fictifs par construction. L'interface, les verdicts et la façon dont les mesures s'affichent sont exactement ce que vous verrez chez vous.</p></div>
       </details>
 
       <h3>Prix, plateformes et achats</h3>
@@ -937,11 +934,11 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       </details>
       <details>
         <summary>Où trouver la version iPhone&nbsp;?</summary>
-        <div class="ans"><p><a href="https://apps.apple.com/fr/app/freenetic/id6789539547">Sur l'App&nbsp;Store</a>, depuis août&nbsp;2026. iOS&nbsp;16.4 ou plus récent. Les acheteurs du pack l'ont incluse&nbsp;: connectez-vous avec le même compte Apple, il n'y a rien à repayer.</p></div>
+        <div class="ans"><p><a href="https://apps.apple.com/fr/app/freenetic/id6789539547">Sur l'App&nbsp;Store</a>, depuis août&nbsp;2026. iOS&nbsp;26 ou plus récent. Les acheteurs du pack l'ont incluse&nbsp;: connectez-vous avec le même compte Apple, il n'y a rien à repayer.</p></div>
       </details>
       <details>
         <summary>Et sur iPad&nbsp;?</summary>
-        <div class="ans"><p>L'iPad est servi par <a href="https://apps.apple.com/fr/app/freenetic/id6789539547">la même fiche App&nbsp;Store</a> que l'iPhone, depuis le 24&nbsp;août&nbsp;2026. iPadOS&nbsp;16.4 ou plus récent. Si vous avez déjà acheté sur iPhone ou sur Mac, il n'y a rien à faire d'autre que télécharger avec le même compte Apple&nbsp;: l'achat couvre les trois.</p></div>
+        <div class="ans"><p>L'iPad est servi par <a href="https://apps.apple.com/fr/app/freenetic/id6789539547">la même fiche App&nbsp;Store</a> que l'iPhone, depuis le 24&nbsp;août&nbsp;2026. iPadOS&nbsp;26 ou plus récent. Si vous avez déjà acheté sur iPhone ou sur Mac, il n'y a rien à faire d'autre que télécharger avec le même compte Apple&nbsp;: l'achat couvre les trois.</p></div>
       </details>
       <details>
         <summary>Où trouver la version Android&nbsp;?</summary>
@@ -972,7 +969,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 Thibault Henry — Freenetic <span class="mono">v1.10.1 · macOS 14.6+</span></span>
+      <span>© 2026 Thibault Henry — Freenetic <span class="mono">Mac v2.0.0 · iPhone et iPad v2.0.0 · Android v1.6.0</span></span>
       <nav>
         <a href="nouveautes.html">Nouveautés</a>
         <a href="https://github.com/Tilotiti/freenetic-site/issues">Retours &amp; roadmap</a>
@@ -1006,15 +1003,16 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
   function fin() {                                      // l'état du HTML, à l'identique
     vd.classList.remove("calm");
     fill.style.width = "94%";
-    num.textContent = "118";
-    p1.textContent = p2.textContent = "94";
+    num.textContent = "940";
+    p1.textContent = "94";
+    p2.textContent = "2";
   }
   function image(t) {
     var p = Math.min(1, Math.max(0, (t - depart) / DUREE));
     var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-    var mo = 1.4 + (118 - 1.4) * e, pc = 1 + 93 * e;
+    var debit = 21 + 919 * e, pc = 2 + 92 * e;
     fill.style.width = pc.toFixed(1) + "%";
-    num.textContent = mo < 10 ? mo.toFixed(1).replace(".", ",") : String(Math.round(mo));
+    num.textContent = String(Math.round(debit));
     p1.textContent = p2.textContent = String(Math.round(pc));
     if (pc > 88) vd.classList.remove("calm");
     if (p < 1) requestAnimationFrame(image); else fin();
@@ -1025,9 +1023,9 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
      rattrape le cas où l'onglet passe en arrière-plan en pleine montée. */
   requestAnimationFrame(function (t) {
     vd.classList.add("calm");
-    fill.style.width = "1%";
-    num.textContent = "1,4";
-    p1.textContent = p2.textContent = "1";
+    fill.style.width = "2%";
+    num.textContent = "21";
+    p1.textContent = p2.textContent = "2";
     depart = t + 900;                                   // un temps de calme, d'abord
     requestAnimationFrame(image);
     setTimeout(function () { if (vd.classList.contains("calm")) fin(); }, DUREE + 2600);
