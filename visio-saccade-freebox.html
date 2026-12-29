@@ -15,15 +15,12 @@
 <meta property="og:description" content="Teams, FaceTime ou Meet se figent alors que Netflix marche à côté ? Un envoi en arrière-plan remplit la ligne. Freenetic nomme l'appareil, et sur Mac l'application.">
 <meta property="og:image" content="https://freenetic.henry.pro/img/scenario-local.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f26;--panel:#131b3f;--line:rgba(255,255,255,.08);--txt:#eef1fb;--mut:#9aa3c7;--dim:#7e86ac;--blue:#4f8df9;--green:#3ddc97;--amber:#f5a524;--red:#f2555a;--radius:14px}
+:root{--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;--bg:#0a0f26;--panel:#131b3f;--line:rgba(255,255,255,.08);--txt:#eef1fb;--mut:#9aa3c7;--dim:#7e86ac;--blue:#4f8df9;--green:#3ddc97;--amber:#f5a524;--red:#f2555a;--radius:14px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--txt);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.65;font-size:16.5px}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.65;font-size:16.5px}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 480px at 75% -10%, rgba(79,141,249,.14), transparent 65%)}
-.mono{font-family:"JetBrains Mono",monospace;font-feature-settings:"tnum"}
+.mono{font-family:var(--font);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;gap:12px;padding:22px 0}
 header img{width:36px;height:36px}
@@ -31,7 +28,7 @@ header .name{font-weight:700;font-size:19px}
 header a{color:inherit;text-decoration:none}
 header nav{margin-left:auto;font-size:14.5px;color:var(--mut)}
 header nav a:hover{color:var(--txt)}
-.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:34px}
+.kicker{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:34px}
 h1{font-size:clamp(32px,5.6vw,50px);font-weight:750;letter-spacing:-.022em;line-height:1.08;margin:10px 0 14px;text-wrap:balance}
 .lead{color:var(--mut);font-size:clamp(17px,2vw,19.5px);line-height:1.5;margin-bottom:34px;max-width:60ch;text-wrap:pretty}
 h2{font-size:clamp(22px,3.2vw,29px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:46px 0 12px;text-wrap:balance}
