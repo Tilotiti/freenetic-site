@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6789539547">
 <title>Freenetic — Votre Freebox rame&nbsp;? Voilà qui.</title>
-<meta name="description" content="Freenetic interroge votre Freebox et répond par une phrase&nbsp;: «&nbsp;Réception saturée depuis 9 h 45.&nbsp;». Cinq secondes, un nom, et la discussion est close. Mac, iPhone, iPad et Android. Un achat unique à partir de 5,99 €, rien ne sort de chez vous.">
+<meta name="description" content="Freenetic interroge votre Freebox et répond par une phrase&nbsp;: «&nbsp;Réception saturée depuis 9 h 45. Apple TV Salon prend 89&nbsp;% de la ligne.&nbsp;» Cinq secondes, un nom, et la discussion est close. Mac, iPhone, iPad et Android. Un achat unique à partir de 5,99 €, rien ne sort de chez vous.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
@@ -46,31 +46,28 @@
 <meta property="og:description" content="Votre Freebox sait qui mange la ligne. Elle ne le dit pas. Freenetic le dit, en français, en cinq secondes.">
 <meta property="og:image" content="https://freenetic.henry.pro/img/mac-reseau.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    Freenetic — page d'accueil
-   Le noir de la page est celui de l'application (les captures des appareils
-   sont sombres) : les captures ne sont pas posées sur la page, elles en font
-   partie. Pas de cadre, pas de halo — une seule lumière, par le haut, et une
-   trame de lignes fines : la page est elle-même un appareil de mesure.
+   Les couleurs sont celles de l'application 2.0 : un fond nuit et un ciel qui
+   suit le verdict (rouge quand la ligne sature, bleu quand elle est calme).
+   Les captures Mac sont claires, les captures iPhone sombres.
    ========================================================================== */
 :root{
-  --bg:#0e1216;
-  --bg-lift:#141a20;
-  --panel:#171d24;
+  --bg:#071225;
+  --bg-lift:#0e1a30;
+  --panel:#17233a;
   --rule:rgba(255,255,255,.085);
   --rule-2:rgba(255,255,255,.16);
-  --txt:#f0f3f6;
-  --mut:#a3adb8;
-  --dim:#7d8894;
-  --blue:#4f8df9;
-  --green:#3ddc97;
-  --amber:#f5a524;
-  --red:#f2555a;
-  --r:14px;
+  --txt:#f5f8ff;
+  --mut:#b1bfd9;
+  --dim:#8796b4;
+  --blue:#6bb6ff;
+  --green:#4cd07d;
+  --amber:#ffc04a;
+  --red:#ff7a70;
+  --r:20px;
+  --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul,ol,li,figure,figcaption,dl,dd,table{margin:0;padding:0}
@@ -78,8 +75,8 @@ ul,ol{list-style:none}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--bg); color:var(--txt);
-  font-family:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
-  font-variation-settings:"opsz" 16,"wght" 380;
+  font-family:var(--font);
+  font-weight:380;
   line-height:1.62; font-size:16.5px;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -97,7 +94,7 @@ body::after{
   background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.019) 0 1px,transparent 1px 3px);
 }
 
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variation-settings:normal;font-feature-settings:"tnum"}
+.mono{font-family:var(--font);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 a{color:inherit}
 img{max-width:100%}
 
@@ -109,17 +106,17 @@ img{max-width:100%}
 @media(max-width:420px){.wrap{padding:0 18px}}
 
 /* ---------- en-tête ---------- */
-.top{position:sticky;top:0;z-index:40;background:rgba(14,18,22,.82);backdrop-filter:blur(14px) saturate(140%);
+.top{position:sticky;top:0;z-index:40;background:transparent;backdrop-filter:blur(14px) saturate(140%);
   -webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.stuck{border-bottom-color:var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .top .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
 .top .logo img{width:30px;height:30px;border-radius:7px}
-.top .logo span{font-variation-settings:"opsz" 18,"wght" 700;font-size:18px;letter-spacing:-.01em}
+.top .logo span{font-weight:700;font-size:18px;letter-spacing:-.01em}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:14.5px;color:var(--mut)}
 .top nav a{text-decoration:none;transition:color .15s}
 .top nav a:hover,.top nav a:focus{color:var(--txt);text-decoration:none}
-.top .buy{font-size:14px;font-variation-settings:"opsz" 14,"wght" 600;color:var(--txt);
+.top .buy{font-size:14px;font-weight:600;color:var(--txt);
   border:1px solid var(--rule-2);border-radius:9px;padding:7px 14px;text-decoration:none;
   transition:background .15s,border-color .15s}
 .top .buy:hover,.top .buy:focus,.top .buy:active{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);text-decoration:none}
@@ -129,14 +126,14 @@ img{max-width:100%}
 section{padding:88px 0}
 @media(max-width:640px){section{padding:64px 0}}
 h1{font-size:clamp(38px,6.6vw,80px);line-height:1.02;letter-spacing:-.033em;
-  font-variation-settings:"opsz" 96,"wght" 640;text-wrap:balance}
+  font-weight:640;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,46px);line-height:1.08;letter-spacing:-.025em;
-  font-variation-settings:"opsz" 48,"wght" 620;text-wrap:balance}
-h3{font-size:20px;line-height:1.25;letter-spacing:-.012em;font-variation-settings:"opsz" 22,"wght" 620}
+  font-weight:620;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.012em;font-weight:620}
 .lead{font-size:clamp(17px,2.1vw,21px);line-height:1.5;color:var(--mut);
-  font-variation-settings:"opsz" 24,"wght" 360;max-width:46ch;text-wrap:pretty}
+  font-weight:360;max-width:46ch;text-wrap:pretty}
 .sub{color:var(--mut);font-size:17px;max-width:62ch;margin-top:16px;text-wrap:pretty}
-strong{color:var(--txt);font-variation-settings:"opsz" 16,"wght" 620}
+strong{color:var(--txt);font-weight:620}
 section[id],[id^="t-"]{scroll-margin-top:78px}
 
 /* chapeau de section : le titre tient la gauche, le texte prend la droite,
@@ -167,21 +164,21 @@ section[id],[id^="t-"]{scroll-margin-top:78px}
    10 px, logo + deux lignes) pour que la rangée se lise d'un bloc, mais un
    fond sourd et une bordure disent qu'on ne télécharge pas encore. */
 .badge-soon{display:inline-flex;align-items:center;gap:11px;height:54px;padding:0 17px 0 15px;
-  border-radius:10px;background:#15191e;border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;background:#111e36;border:1px solid rgba(255,255,255,.14);
   color:inherit;font-family:inherit;text-decoration:none;cursor:pointer;
   transition:transform .18s ease,border-color .18s ease,background .18s ease}
 .badge-soon:hover,.badge-soon:focus-visible{transform:translateY(-2px);
-  border-color:rgba(255,255,255,.30);background:#1a1f25;text-decoration:none}
+  border-color:rgba(255,255,255,.30);background:#182742;text-decoration:none}
 .badge-soon svg{flex:none;width:26px;height:26px}
 .badge-soon .txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12}
 .badge-soon .txt small{font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;
-  font-variation-settings:"opsz" 12,"wght" 600;opacity:.62}
-.badge-soon .txt b{font-size:17.5px;font-variation-settings:"opsz" 18,"wght" 650}
+  font-weight:600;opacity:.62}
+.badge-soon .txt b{font-size:17.5px;font-weight:650}
 .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:0;cursor:pointer;
-  font-family:inherit;font-size:15.5px;font-variation-settings:"opsz" 16,"wght" 600;
+  font-family:inherit;font-size:15.5px;font-weight:600;
   border-radius:11px;padding:13px 20px;transition:background .16s,border-color .16s,transform .16s}
 .btn:hover,.btn:focus,.btn:active{text-decoration:none}
-.btn.solid{background:var(--txt);color:#0b0f13}
+.btn.solid{background:var(--txt);color:#071225}
 .btn.solid:hover{transform:translateY(-2px);background:#fff}
 .btn.line{border:1px solid var(--rule-2);color:var(--txt);background:transparent}
 .btn.line:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.32)}
@@ -197,17 +194,12 @@ section[id],[id^="t-"]{scroll-margin-top:78px}
 .hero .fine{margin-top:18px;font-size:13.5px;color:var(--dim);max-width:48ch;line-height:1.55}
 
 /* le verdict : le seul moment animé de la page */
-.verdict{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);
+.verdict{background:#263041a1;border:1px solid #ffffff24;border-radius:var(--r);
   padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
   position:relative;overflow:hidden}
-.verdict::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transition:background .45s}
-.verdict.calm::before{background:var(--green)}
-.vd-line{display:flex;gap:13px;align-items:flex-start}
-.vd-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--red);margin-top:7px;
-  box-shadow:0 0 0 4px rgba(242,85,90,.14);transition:background .45s,box-shadow .45s}
-.verdict.calm .vd-dot{background:var(--green);box-shadow:0 0 0 4px rgba(61,220,151,.14)}
 .vd-txt{font-size:clamp(17px,2.3vw,21px);line-height:1.28;letter-spacing:-.015em;
-  font-variation-settings:"opsz" 22,"wght" 640}
+  font-weight:640}
+.vd-big{display:block;font-size:76px;line-height:1;font-weight:300;letter-spacing:-.02em;margin-bottom:10px}
 .vd-calm{display:none}
 .verdict.calm .vd-calm{display:inline}
 .verdict.calm .vd-hot{display:none}
@@ -216,7 +208,7 @@ section[id],[id^="t-"]{scroll-margin-top:78px}
 .vd-fill{display:block;height:100%;border-radius:99px;background:var(--red);width:94%;transition:background .45s}
 .verdict.calm .vd-fill{background:var(--green)}
 .vd-read{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12.5px;color:var(--dim)}
-.vd-read b{color:var(--mut);font-variation-settings:normal;font-weight:600}
+.vd-read b{color:var(--mut);font-weight:600}
 figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 
 /* ---------- captures ---------- */
@@ -241,7 +233,7 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
   padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 @media(max-width:760px){.vitem{grid-template-columns:1fr;gap:8px;padding:22px 0}}
 .vitem q{font-size:clamp(18px,2.4vw,23px);line-height:1.3;letter-spacing:-.018em;
-  font-variation-settings:"opsz" 26,"wght" 600;quotes:"«\00a0" "\00a0»";display:block}
+  font-weight:600;quotes:"«\00a0" "\00a0»";display:block}
 .vitem.g q{color:var(--green)}.vitem.o q{color:var(--amber)}.vitem.r q{color:var(--red)}
 .vitem p{color:var(--mut);font-size:16px;text-wrap:pretty}
 
@@ -250,10 +242,10 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 .scene:first-of-type{padding-top:44px}
 @media(max-width:640px){.scene{padding-top:52px}}
 .scene .hd{max-width:64ch}
-.scene .when{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--dim);
+.scene .when{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--dim);
   letter-spacing:.02em;display:block;margin-bottom:10px}
 .scene h3{font-size:clamp(21px,3vw,30px);line-height:1.16;letter-spacing:-.022em;
-  font-variation-settings:"opsz" 32,"wght" 620}
+  font-weight:620}
 .scene .hd p{color:var(--mut);margin-top:12px;font-size:16.5px;text-wrap:pretty}
 .scene .shots{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,22%,252px);
   gap:26px;align-items:end;margin-top:30px}
@@ -284,7 +276,7 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px;margin-top:38px}
 .node{background:var(--bg-lift);border:1px solid var(--rule);border-radius:12px;padding:18px;min-width:0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.node b{display:block;font-variation-settings:"opsz" 18,"wght" 640;font-size:16.5px}
+.node b{display:block;font-weight:640;font-size:16.5px}
 .node span{display:block;color:var(--dim);font-size:13.5px;margin-top:3px;line-height:1.45}
 .link{color:var(--rule-2)}
 @media(max-width:720px){
@@ -293,11 +285,11 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 }
 .tbl{width:100%;border-collapse:collapse;margin-top:46px;font-size:15.5px}
 .tbl caption{text-align:left;color:var(--txt);font-size:18px;padding-bottom:16px;
-  font-variation-settings:"opsz" 20,"wght" 620;letter-spacing:-.012em}
+  font-weight:620;letter-spacing:-.012em}
 .tbl th,.tbl td{text-align:left;padding:15px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl thead th{color:var(--dim);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;
-  font-variation-settings:"opsz" 12,"wght" 600;border-bottom-color:var(--rule-2);padding-bottom:11px}
-.tbl tbody th{font-variation-settings:"opsz" 16,"wght" 420;color:var(--mut);padding-left:0;width:48%}
+  font-weight:600;border-bottom-color:var(--rule-2);padding-bottom:11px}
+.tbl tbody th{font-weight:420;color:var(--mut);padding-left:0;width:48%}
 .tbl td{width:26%;color:var(--txt)}
 .tbl td em{display:block;font-style:normal;color:var(--dim);font-size:13px;margin-top:4px;line-height:1.45}
 .yes{color:var(--green)}.no{color:var(--dim)}
@@ -306,7 +298,7 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
   .tbl thead{display:none}
   .tbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
   .tbl th,.tbl td{border:0;padding:0}
-  .tbl tbody th{color:var(--txt);font-variation-settings:"opsz" 16,"wght" 600;margin-bottom:8px;width:auto}
+  .tbl tbody th{color:var(--txt);font-weight:600;margin-bottom:8px;width:auto}
   .tbl td{display:flex;gap:9px;font-size:14.5px;color:var(--mut);margin-top:6px}
   .tbl td::before{content:attr(data-l);color:var(--dim);flex:none;min-width:6.2em}
   .tbl td em{margin-top:2px}
@@ -318,13 +310,13 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
   padding:24px 0;border-bottom:1px solid var(--rule)}
 @media(max-width:760px){.plat{grid-template-columns:1fr;gap:10px;align-items:start}}
 .plat .who{display:flex;align-items:center;gap:11px}
-.plat .who b{font-size:18px;font-variation-settings:"opsz" 20,"wght" 640}
+.plat .who b{font-size:18px;font-weight:640}
 .plat p{color:var(--mut);font-size:15.5px;text-wrap:pretty}
-.state{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;
+.state{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.08em;
   border-radius:99px;padding:4px 9px;border:1px solid;white-space:nowrap}
-.state.ok{color:var(--green);border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.09)}
-.state.soon{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.09)}
-.state.beta{color:var(--blue);border-color:rgba(79,141,249,.38);background:rgba(79,141,249,.1)}
+.state.ok{color:var(--green);border-color:rgba(76,208,125,.35);background:rgba(76,208,125,.09)}
+.state.soon{color:var(--amber);border-color:rgba(255,192,74,.35);background:rgba(255,192,74,.09)}
+.state.beta{color:var(--blue);border-color:rgba(107,182,255,.38);background:rgba(107,182,255,.1)}
 .plat .act{justify-self:start}
 @media(min-width:761px){.plat .act{justify-self:end}}
 
@@ -333,20 +325,20 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
 @media(max-width:880px){.tiers{grid-template-columns:1fr}}
 .tier{background:var(--bg-lift);border:1px solid var(--rule);border-radius:16px;padding:26px 24px;
   display:flex;flex-direction:column;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.tier.best{border-color:rgba(255,255,255,.24);background:linear-gradient(180deg,#1a2129,#141a20)}
-.tier .nm{font-size:17px;font-variation-settings:"opsz" 18,"wght" 640}
+.tier.best{border-color:rgba(255,255,255,.24);background:linear-gradient(180deg,#1a2a48,#0e1a30)}
+.tier .nm{font-size:17px;font-weight:640}
 .tier .ds{color:var(--mut);font-size:14.5px;margin-top:8px;flex:1;text-wrap:pretty}
 .tier .amt{margin-top:22px;font-size:clamp(34px,4.6vw,44px);line-height:1;letter-spacing:-.03em;
-  font-variation-settings:"opsz" 44,"wght" 660}
+  font-weight:660}
 .tier .once{display:block;color:var(--dim);font-size:13px;margin-top:9px;
-  font-variation-settings:"opsz" 13,"wght" 400;letter-spacing:0}
+  font-weight:400;letter-spacing:0}
 .tier .flag{display:inline-block;align-self:flex-start;margin-bottom:14px;
-  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.09em;
+  font-family:var(--font);font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:.09em;
   color:var(--txt);border:1px solid var(--rule-2);border-radius:99px;padding:3px 9px}
 .buy-row{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:34px}
 .buy-row p{color:var(--dim);font-size:13.5px;max-width:52ch;line-height:1.55;text-wrap:pretty}
 .warn{margin-top:36px;border:1px solid var(--rule);border-left:3px solid var(--amber);
-  border-radius:0 14px 14px 0;background:rgba(245,165,36,.045);padding:24px 26px}
+  border-radius:0 14px 14px 0;background:rgba(255,192,74,.045);padding:24px 26px}
 @media(max-width:520px){.warn{padding:20px 18px}}
 .warn h3{font-size:19px}
 .warn p{color:var(--mut);font-size:15.5px;margin-top:10px;text-wrap:pretty}
@@ -378,18 +370,18 @@ figcaption{font-size:13px;color:var(--dim);margin-top:14px;text-wrap:pretty}
   color:var(--txt);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
 .sym:hover,.sym:focus,.sym:active{text-decoration:none}
 .sym:hover,.sym:focus-visible{transform:translateY(-2px);border-color:var(--rule-2);background:var(--bg-lift)}
-.sym b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.015em;font-variation-settings:"opsz" 20,"wght" 640}
+.sym b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.015em;font-weight:640}
 .sym span{display:block;color:var(--mut);font-size:15px;margin-top:9px;text-wrap:pretty}
 .sym em{display:block;margin-top:14px;color:var(--blue);font-style:normal;font-size:14px}
 @media(max-width:760px){.syms{grid-template-columns:1fr}}
 
 .faq{margin-top:34px;max-width:880px}
 .faq h3{color:var(--dim);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;
-  font-variation-settings:"opsz" 12,"wght" 600;margin:38px 0 6px}
+  font-weight:600;margin:38px 0 6px}
 .faq h3:first-child{margin-top:0}
 details{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;padding:19px 34px 19px 2px;list-style:none;position:relative;
-  font-size:16.5px;font-variation-settings:"opsz" 17,"wght" 560}
+  font-size:16.5px;font-weight:560}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;
   border-right:1.6px solid var(--dim);border-bottom:1.6px solid var(--dim);
@@ -415,7 +407,7 @@ footer .legal{margin-top:20px;max-width:100ch;line-height:1.6}
 /* ---------- modales ---------- */
 dialog.sheet{border:0;padding:0;background:transparent;margin:auto;
   max-width:min(560px,calc(100vw - 32px));width:100%;color:var(--txt)}
-dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
+dialog.sheet::backdrop{background:rgba(3,8,18,.72);backdrop-filter:blur(3px)}
 .sheet .box{background:var(--panel);border:1px solid var(--rule-2);border-radius:18px;padding:30px 32px;
   box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
 @media(max-width:520px){.sheet .box{padding:24px 20px}}
@@ -424,7 +416,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
 .sheet ol{margin-top:22px;counter-reset:s;display:grid;gap:16px}
 .sheet ol li{counter-increment:s;position:relative;padding-left:42px;color:var(--mut);font-size:15.5px;text-wrap:pretty}
 .sheet ol li::before{content:counter(s);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;
-  display:grid;place-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;
+  display:grid;place-items:center;font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12px;
   color:var(--txt);border:1px solid var(--rule-2)}
 .sheet .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
@@ -432,6 +424,14 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
 }
+
+/* Le ciel : la couleur de l'état du bandeau, comme dans l'application. */
+@property --sky{syntax:"<color>";inherits:false;initial-value:#8a2230}
+body{background:linear-gradient(180deg,var(--sky),transparent 900px) no-repeat,var(--bg);transition:--sky .45s}
+body:has(#vd.calm){--sky:#1a66c2}
+.top.stuck{background:rgba(7,18,37,.86)}
+.top .buy,.btn{border-radius:999px}
+.tier,.news,.node,.sheet .box{border-radius:var(--r)}
 </style>
 </head>
 <body>
@@ -473,11 +473,10 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
       <figure>
         <div class="verdict" id="vd">
           <div class="vd-line">
-            <span class="vd-dot"></span>
             <div>
               <p class="vd-txt">
-                <span class="vd-hot"><span class="mono" id="vd-p1">94</span>&nbsp;% · Réception saturée depuis 9&nbsp;h&nbsp;45.</span>
-                <span class="vd-calm"><span class="mono" id="vd-p2">2</span>&nbsp;% · La ligne est calme.</span>
+                <span class="vd-hot"><span class="vd-big mono"><span id="vd-p1">94</span>&nbsp;%</span>Réception saturée depuis 9&nbsp;h&nbsp;45.</span>
+                <span class="vd-calm"><span class="vd-big mono"><span id="vd-p2">2</span>&nbsp;%</span>La ligne est calme.</span>
               </p>
               <p class="vd-note"><span class="vd-hot">Apple TV Salon prend 89&nbsp;% de la ligne.</span><span class="vd-calm">Aucun appareil ne prend la ligne.</span></p>
             </div>
@@ -678,7 +677,7 @@ dialog.sheet::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(3px)}
     <p class="sub" style="margin-top:24px">Une fois appairé, l'en-tête du téléphone affiche «&nbsp;via MacBook de Léa&nbsp;»&nbsp;: vous savez toujours d'où viennent les chiffres. Il continue de mesurer sa latence et son signal sur place, donc son verdict reste vrai là où il se trouve. Et si vous l'autorisez, appareil par appareil, il peut lire la consommation par application du Mac.</p>
 
     <table class="tbl">
-      <caption>Ce que chacun sait, et que l'autre ignore.</caption>
+      <caption>Ce que chaque version vous montre.</caption>
       <thead>
         <tr><th scope="col">Ce que vous voyez</th><th scope="col">Mac</th><th scope="col">iPhone, iPad &amp; Android</th></tr>
       </thead>
