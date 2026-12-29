@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6789539547">
 <title>Confidentialité — Freenetic</title>
-<meta name="description" content="Politique de confidentialité de Freenetic : aucune donnée collectée, tout reste sur votre appareil.">
+<meta name="description" content="Politique de confidentialité de Freenetic : aucune donnée collectée, vos mesures restent sur vos appareils.">
 <link rel="canonical" href="https://freenetic.henry.pro/confidentialite.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -45,7 +45,7 @@ footer a{color:var(--mut)}
 </header>
 
 <h1>Confidentialité</h1>
-<p class="lead">La version courte : Freenetic ne collecte rien. Pas de compte, pas de télémétrie, pas de publicité, pas de traceur. Tout reste sur votre appareil.</p>
+<p class="lead">La version courte : Freenetic ne collecte rien. Pas de compte, pas de télémétrie, pas de publicité, pas de traceur. Vos mesures restent sur vos appareils.</p>
 
 <div class="card">
   <h2>Aucune donnée collectée</h2>
@@ -53,11 +53,11 @@ footer a{color:var(--mut)}
 </div>
 
 <div class="card">
-  <h2>Tout reste sur votre appareil</h2>
+  <h2>Ce qui reste sur vos appareils</h2>
   <ul>
     <li>Les mesures de débit et l'historique sont stockés <strong>localement</strong>, dans une base de données sur votre appareil.</li>
-    <li>Le jeton d'appairage avec votre Freebox est conservé dans le <strong>stockage sécurisé du système</strong> (Keychain sur Apple, Keystore sur Android). Il ne quitte jamais votre appareil.</li>
-    <li>Désinstaller l'application efface l'intégralité de ces données. Vous pouvez aussi révoquer l'accès de Freenetic à tout moment depuis les réglages de Freebox&nbsp;OS.</li>
+    <li>Le jeton d'appairage avec votre Freebox est conservé dans un <strong>stockage protégé</strong>. Nous ne le recevons pas. Sur Mac, iPhone et iPad, le trousseau iCloud, s'il est activé, le copie sur vos autres appareils Apple. Sur Android, à partir de la version 2.0, les services Google Play le gardent&nbsp;: il peut vous suivre sur un nouveau téléphone, et rejoindre votre sauvegarde Google si celle-ci est chiffrée de bout en bout.</li>
+    <li>Sur iPhone, iPad et Android, désinstaller l'application efface les mesures et l'historique. Le jeton peut rester. Pour le rendre inutilisable, révoquez l'accès de Freenetic depuis les réglages de Freebox&nbsp;OS.</li>
   </ul>
 </div>
 
@@ -66,14 +66,16 @@ footer a{color:var(--mut)}
   <p>Les seules communications réseau de Freenetic sont strictement fonctionnelles&nbsp;:</p>
   <ul>
     <li><strong>Votre Freebox</strong> — en direct sur votre réseau local, ou à distance via le domaine chiffré de votre propre box (connexion TLS à certificat épinglé). C'est votre box qui répond, pas un serveur à nous.</li>
-    <li><strong>Apple ou Google</strong> — uniquement pour les achats intégrés, traités entièrement par l'App Store ou Google Play. Nous ne voyons aucune donnée de paiement.</li>
-    <li>Une <strong>vérification de connectivité</strong> anonyme (une simple requête sans aucune donnée personnelle) pour distinguer «&nbsp;la box ne répond pas&nbsp;» de «&nbsp;pas d'Internet&nbsp;».</li>
+    <li><strong>Vos autres appareils Freenetic</strong> — sur votre réseau local, le téléphone ou la tablette échange avec le Mac.</li>
+    <li><strong>Apple ou Google</strong> — pour les achats intégrés, traités par l'App Store ou Google Play, et pour la copie du jeton décrite plus haut. Nous ne voyons aucune donnée de paiement.</li>
+    <li><strong>Expo</strong> — sur iPhone, iPad et Android, l'application demande à ce service s'il existe une mise à jour. Expo reçoit alors l'adresse IP de l'appareil. Il <a href="https://expo.dev/privacy" style="color:var(--blue)">déclare pouvoir collecter</a> aussi le système de l'appareil et des jetons aléatoires, pour savoir si la mise à jour est téléchargée.</li>
+    <li>Une <strong>vérification de connectivité</strong> auprès d'Apple, sur tous les appareils (une requête sans contenu personnel, qui montre à Apple votre adresse IP), pour distinguer «&nbsp;la box ne répond pas&nbsp;» de «&nbsp;pas d'Internet&nbsp;».</li>
   </ul>
 </div>
 
 <div class="card">
   <h2>Et ce site&nbsp;?</h2>
-  <p>Le site freenetic.henry.pro est distinct de l'application. GitHub l'héberge avec son service GitHub Pages. GitHub enregistre et conserve l'adresse IP de chaque visiteur à des fins de sécurité, comme l'indique <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/about-github-pages#data-collection" style="color:var(--blue)">sa documentation</a>.</p>
+  <p>Le site freenetic.henry.pro est distinct de l'application. GitHub l'héberge avec son service GitHub Pages. GitHub enregistre et conserve l'adresse IP de chaque visiteur à des fins de sécurité, comme l'indique <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" style="color:var(--blue)">sa documentation</a>.</p>
   <p>Nos pages ne posent aucun cookie et ne mesurent pas leur audience. Elles ne chargent ni police, ni image, ni script depuis un autre site.</p>
 </div>
 
