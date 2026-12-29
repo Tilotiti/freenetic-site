@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6789539547">
 <title>Confidentialité — Freenetic</title>
-<meta name="description" content="Politique de confidentialité de Freenetic : aucune donnée collectée, vos mesures restent sur vos appareils.">
+<meta name="description" content="Politique de confidentialité de Freenetic : pas de compte, pas de publicité, et nous ne recevons pas vos mesures.">
 <link rel="canonical" href="https://freenetic.henry.pro/confidentialite.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -45,31 +45,31 @@ footer a{color:var(--mut)}
 </header>
 
 <h1>Confidentialité</h1>
-<p class="lead">La version courte : Freenetic ne collecte rien. Pas de compte, pas de télémétrie, pas de publicité, pas de traceur. Vos mesures restent sur vos appareils.</p>
+<p class="lead">La version courte : pas de compte, pas de publicité, et nous ne recevons ni vos mesures, ni la liste de vos appareils. Sur iPhone, iPad et Android, le service de mise à jour Expo reçoit quelques informations techniques, détaillées plus bas.</p>
 
 <div class="card">
-  <h2>Aucune donnée collectée</h2>
-  <p>Freenetic — sur Mac, iPhone, iPad et Android — fonctionne <strong>sans compte et sans serveur</strong>. Nous ne recevons, ne stockons et ne partageons aucune donnée vous concernant : ni vos mesures réseau, ni la liste de vos appareils, ni aucun identifiant. Il n'y a pas d'outil d'analyse d'audience, pas de SDK publicitaire, pas de traceur tiers.</p>
+  <h2>Ce que nous ne recevons pas</h2>
+  <p>Freenetic — sur Mac, iPhone, iPad et Android — fonctionne <strong>sans compte et sans serveur à nous</strong>. Nous ne recevons ni vos mesures réseau, ni la liste de vos appareils, ni votre nom, ni votre adresse e-mail. L'application n'embarque aucun outil d'analyse d'audience, aucun SDK publicitaire, aucun traceur publicitaire.</p>
 </div>
 
 <div class="card">
   <h2>Ce qui reste sur vos appareils</h2>
   <ul>
-    <li>Les mesures de débit et l'historique sont stockés <strong>localement</strong>, dans une base de données sur votre appareil.</li>
-    <li>Le jeton d'appairage avec votre Freebox est conservé dans un <strong>stockage protégé</strong>. Nous ne le recevons pas. Sur Mac, iPhone et iPad, le trousseau iCloud, s'il est activé, le copie sur vos autres appareils Apple. Sur Android, à partir de la version 2.0, les services Google Play le gardent&nbsp;: il peut vous suivre sur un nouveau téléphone, et rejoindre votre sauvegarde Google si celle-ci est chiffrée de bout en bout.</li>
+    <li>Les mesures de débit et l'historique sont stockés <strong>localement</strong>, dans une base de données sur votre appareil. La sauvegarde de cet appareil (iCloud ou Time Machine, par exemple) peut les emporter.</li>
+    <li>Le jeton d'appairage avec votre Freebox est conservé dans un <strong>stockage protégé</strong>. Nous ne le recevons pas. Votre Mac peut aussi le remettre par le réseau local à un téléphone ou une tablette que vous avez reliés. Sur Mac, iPhone et iPad, le trousseau iCloud, s'il est activé, le copie sur vos autres appareils Apple. Sur Android, à partir de la version 2.0, les services Google Play le gardent&nbsp;: il peut vous suivre sur un nouveau téléphone, et rejoindre votre sauvegarde Google si celle-ci est chiffrée de bout en bout.</li>
     <li>Sur iPhone, iPad et Android, désinstaller l'application efface les mesures et l'historique. Le jeton peut rester. Pour le rendre inutilisable, révoquez l'accès de Freenetic depuis les réglages de Freebox&nbsp;OS.</li>
   </ul>
 </div>
 
 <div class="card">
   <h2>À qui l'application parle</h2>
-  <p>Les seules communications réseau de Freenetic sont strictement fonctionnelles&nbsp;:</p>
+  <p>Voici les communications réseau de Freenetic&nbsp;:</p>
   <ul>
     <li><strong>Votre Freebox</strong> — en direct sur votre réseau local, ou à distance via le domaine chiffré de votre propre box (connexion TLS à certificat épinglé). C'est votre box qui répond, pas un serveur à nous.</li>
-    <li><strong>Vos autres appareils Freenetic</strong> — sur votre réseau local, le téléphone ou la tablette échange avec le Mac.</li>
+    <li><strong>Vos autres appareils Freenetic</strong> — sur votre réseau local, le téléphone ou la tablette échange avec le Mac, qui peut lui remettre le jeton.</li>
     <li><strong>Apple ou Google</strong> — pour les achats intégrés, traités par l'App Store ou Google Play, et pour la copie du jeton décrite plus haut. Nous ne voyons aucune donnée de paiement.</li>
-    <li><strong>Expo</strong> — sur iPhone, iPad et Android, l'application demande à ce service s'il existe une mise à jour. Expo reçoit alors l'adresse IP de l'appareil. Il <a href="https://expo.dev/privacy" style="color:var(--blue)">déclare pouvoir collecter</a> aussi le système de l'appareil et des jetons aléatoires, pour savoir si la mise à jour est téléchargée.</li>
-    <li>Une <strong>vérification de connectivité</strong> auprès d'Apple, sur tous les appareils (une requête sans contenu personnel, qui montre à Apple votre adresse IP), pour distinguer «&nbsp;la box ne répond pas&nbsp;» de «&nbsp;pas d'Internet&nbsp;».</li>
+    <li><strong>Expo</strong> — sur iPhone, iPad et Android, l'application demande à ce service s'il existe une mise à jour. Elle lui envoie un identifiant aléatoire propre à cette installation et des informations sur sa version. Après un échec au lancement, elle envoie aussi le texte de l'erreur (1&nbsp;024 caractères au plus) et la mise à jour en cause. Expo voit votre adresse IP, la conserve avec l'identifiant, sans durée annoncée, et supprime le texte d'erreur après trois jours. Nous y lisons combien d'installations reçoivent chaque mise à jour. <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/" style="color:var(--blue)">Le détail chez Expo</a> (en anglais).</li>
+    <li>Une <strong>vérification de connectivité</strong> auprès d'Apple, sur tous les appareils&nbsp;: tant que l'application mesure, elle envoie à Apple, toutes les quelques secondes, une requête sans contenu personnel, qui montre votre adresse IP. Elle sert à mesurer la latence et distinguer «&nbsp;la box ne répond pas&nbsp;» de «&nbsp;pas d'Internet&nbsp;».</li>
   </ul>
 </div>
 
